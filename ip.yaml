@@ -1,0 +1,59 @@
+name: rocc
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang:
+- bsv
+- bh
+identity:
+  slug: rocc-xirang-bsv
+  display_name: Rocket Custom Coprocessor Adapter
+  summary: Chipyard RoCC custom0/custom1 instruction decoder and accumulator engine in BSV and BH.
+  category: accelerator
+  subcategories:
+  - rocc
+  - chipyard
+  ip_family: rocc
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  queueDepth:
+    type: int
+    default: 4
+    range: [2, 8]
+features:
+  memPort:
+    type: bool
+    default: true
+    desc: Enable coprocessor memory-assist capability bit
+test:
+  unused:
+  - cmd_wr
+  - cmd_wr_val
+  extra:
+  - queueDepth: 2
+    memPort: false
+  - queueDepth: 8
+    memPort: true
+emit:
+- kind: bsv
+  package: Rocc
+  module: mkRocc
+  config_type: RoccCfg
+  interface: RoccIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1

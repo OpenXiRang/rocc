@@ -1,0 +1,13 @@
+package RoccDec(
+  decodeRocc
+) where
+
+-- Checks RISC-V custom-0 (0x0B) or custom-1 (0x2B) opcode and xd bit [14].
+decodeRocc :: Bit 32 -> (Bool, Bit 3, Bool, Bit 5)
+decodeRocc inst =
+  let op :: Bit 7 = inst[6:0]
+      validOp :: Bool = (op == 0x0B) || (op == 0x2B)
+      xd :: Bool = inst[14:14] == 1
+      funct :: Bit 3 = inst[31:29]
+      rd :: Bit 5 = inst[11:7]
+  in (validOp, funct, xd, rd)

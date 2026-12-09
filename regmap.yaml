@@ -1,0 +1,45 @@
+ip: rocc
+contract: { aw: 8, dw: 32 }
+base: 0x1004B000
+size: 0x100
+regs:
+  - name: ctrl
+    offset: 0x00
+    desc: Control ([0] enable, [1] irq_en)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 1 }]
+  - name: inst_word
+    offset: 0x04
+    desc: RISC-V 32-bit RoCC instruction ([6:0] opcode, [11:7] rd, [14:12] funct, [14]=xd bit in encoded xirang bitfield)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: rs1_val
+    offset: 0x08
+    desc: Source operand rs1
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: rs2_val
+    offset: 0x0C
+    desc: Source operand rs2
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: cmd
+    offset: 0x10
+    desc: Command (1=issue, 2=ack_resp)
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: resp_data
+    offset: 0x14
+    desc: Coprocessor response data
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: sts
+    offset: 0x18
+    desc: Status ([0] resp_valid, [1] busy, [2] illegal_op, [7:3] rd_idx)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: arch_id
+    offset: 0xF4
+    desc: Architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cap
+    offset: 0xF8
+    desc: Hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: version
+    offset: 0xFC
+    desc: IP version identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
